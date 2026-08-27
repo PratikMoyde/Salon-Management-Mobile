@@ -1,0 +1,19 @@
+import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import React from 'react';
+import {LoginScreen} from '../screens/LoginScreen';
+import {theme} from '../theme/theme';
+import type {AuthStackParamList} from './types';
+
+const Stack = createNativeStackNavigator<AuthStackParamList>();
+
+export function AuthStack() {
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: false,
+        contentStyle: {backgroundColor: theme.colors.background},
+      }}>
+      <Stack.Screen name="Login" component={LoginScreen} />
+    </Stack.Navigator>
+  );
+}
